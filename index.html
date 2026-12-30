@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="sv" data-region="SE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Maxtaxa 2026 för förskola, fritidshem &amp; allmän förskola i Sverige (Förordning 2001:160 &amp; SFS 2026:3): inkomsttak 61 560 kr/mån, fribelopp 10 000 kr/mån fr.o.m. 1 juli 2026, syskonordning (yngst = Barn 1) &amp; 525 avgiftsfria timmar/år.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maxtaxa 2026 — Förskola, Fritidshem &amp; Allmän förskola (SE)">
+  <meta property="og:description" content="Exakt lokal kalkylator för svensk maxtaxa 2026: SFS 2026:3 fribelopp 10 000 kr/mån, inkomsttak 61 560 kr/mån, 1–4 barn &amp; allmän förskola 525 tim/år.">
+  <title>Maxtaxa 2026 — Förskola, Fritidshem &amp; Allmän förskola (SE)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="SE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><circle cx="12" cy="13.5" r="2.2"/></svg>
+          <strong id="appTitle" data-text="appTitle">Maxtaxa 2026</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">SE · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Ångra" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Gör om" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hjälp och inställningar" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026 års maxtaxa (Förordning 2001:160 &amp; SFS 2026:3: inkomsttak 61 560 kr/mån, fribelopp 10 000 kr/mån fr.o.m. 1 juli 2026). Kontrollera 2027 års uppräknade belopp hos Skolverket fr.o.m. 1 januari 2027.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Sparade uppgifter hade ett ogiltigt format. Säkra standardvärden har laddats.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Rensa sparade data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Oväntat fel. Återställ fälten eller ladda om sidan.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Återställ</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabelH2">Månadsavgift maxtaxa (fr.o.m. 1 jul 2026 · SFS 2026:3)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Maxtaxa nådd (≥ 61 560 kr · fribelopp 10 000 kr)</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroMonthlyOut" dir="ltr">1 547 kr / mån</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Avgiftsgrundande inkomst: 51 560 kr/mån · Årstakt: 18 564 kr/år · Kalenderår 2026: 20 364 kr</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barH1Label">Före fribelopp (H1 jan–jun)</span>
+            <div class="bar-track"><span id="barH1Fill" class="bar-fill bar-option" style="width:100%"></span></div>
+            <strong id="barH1Val" class="bar-val num" dir="ltr">1 847 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barH2Label">Med fribelopp (H2 jul–dec)</span>
+            <div class="bar-track"><span id="barH2Fill" class="bar-fill bar-option is-winner" style="width:83.8%"></span></div>
+            <strong id="barH2Val" class="bar-val num accent-text" dir="ltr">1 547 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTermLabel">Aktuell månadsavgift</span>
+            <div class="bar-track"><span id="barActiveFill" class="bar-fill bar-option is-info" style="width:83.8%"></span></div>
+            <strong id="barActiveVal" class="bar-val num" dir="ltr">1 547 kr</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiChildrenLabel">Fördelning per barn (yngst = Barn 1)</span>
+            <strong id="childrenOut" class="num" dir="ltr">Barn 1 (3 %): 1 547 kr</strong>
+            <small id="childrenSub" class="cell-sub num">Förskola · yngst först (3 § p. 3)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAnnualizedLabel">Årstakt (12 mån · vald period)</span>
+            <strong id="annualizedOut" class="num" dir="ltr">18 564 kr</strong>
+            <small id="annualizedSub" class="cell-sub num">12 lika månader (1 547 kr/mån · ingen avgiftsfri månad)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCal2026Label">Faktiskt kalenderår 2026 (H1 + H2)</span>
+            <strong id="cal2026Out" class="num accent-text" dir="ltr">20 364 kr</strong>
+            <small id="cal2026Sub" class="cell-sub num">6 mån H1 (1 847 kr/mån) + 6 mån H2 (1 547 kr/mån)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiFribeloppLabel">Besparing av fribelopp (SFS 2026:3)</span>
+            <strong id="fribeloppSaveOut" class="num accent-text" dir="ltr">−300 kr/mån</strong>
+            <small id="fribeloppSaveSub" class="cell-sub num">Sparar 3 600 kr/år i årstakt fr.o.m. 1 juli 2026</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="ok">Inkomsttaket 61 560 kr/mån är nått. Med fribeloppet på 10 000 kr/mån (SFS 2026:3) är max avgiftsgrundande inkomst 51 560 kr/mån — sparar 300 kr/mån jämfört med jan–jun 2026.</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <span class="label" data-text="presetSectionLabel">Snabbscenarier (Skolverket 2026 · SFS 2026:3)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetOneCapBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetOneCap">1 barn · Förskola max</button>
+            <button id="presetTwoBelowBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetTwoBelow">2 barn · 42 000 kr</button>
+            <button id="presetMixedThreeBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMixedThree">3 barn · Försk + Fritids</button>
+            <button id="presetAllmanExtBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetAllmanExt">3+ år · Allmän &gt;525h</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="periodLabel">Lagstadgad delperiod 2026 (SFS 2026:3)</span>
+          <div class="seg-group" role="group" aria-label="Delperiod 2026">
+            <button id="periodH2Btn" type="button" class="seg-btn" data-period="2026_h2" aria-pressed="true" data-text="periodH2Btn">Från 1 jul 2026 (H2 · −10k fribelopp)</button>
+            <button id="periodH1Btn" type="button" class="seg-btn" data-period="2026_h1" aria-pressed="false" data-text="periodH1Btn">Jan–jun 2026 (H1 · före fribelopp)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="incomeInput" class="label" data-text="incomeLabel">Hushållets bruttoinkomst (kr/mån · gifta/sambo)</label>
+            <button id="setCapBtn" type="button" class="chip-link" data-text="setCapBtn">= 61 560 kr tak</button>
+          </div>
+          <div class="stepper">
+            <button id="incomeDown" type="button" aria-label="-2000 kr">−2k</button>
+            <input size="1" id="incomeInput" type="text" inputmode="numeric" autocomplete="off" data-min="0 kr" data-max="10 000 000 kr" value="65000" dir="ltr">
+            <button id="incomeUp" type="button" aria-label="+2000 kr">+2k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="childrenCountLabel">Antal placerade barn (yngst räknas som Barn 1)</span>
+          <div class="seg-group seg-4" role="group" aria-label="Antal barn">
+            <button id="cnt1Btn" type="button" class="seg-btn" data-cnt="1" aria-pressed="true" data-text="child1CountBtn">1 barn</button>
+            <button id="cnt2Btn" type="button" class="seg-btn" data-cnt="2" aria-pressed="false" data-text="child2CountBtn">2 barn</button>
+            <button id="cnt3Btn" type="button" class="seg-btn" data-cnt="3" aria-pressed="false" data-text="child3CountBtn">3 barn</button>
+            <button id="cnt4Btn" type="button" class="seg-btn" data-cnt="4" aria-pressed="false" data-text="child4CountBtn">4 barn (4:e gratis)</button>
+          </div>
+        </div>
+
+        <div class="child-block">
+          <span class="label" data-text="childListLabel">Placering per barn (ordna yngst först · 3 § p. 3)</span>
+          <div class="child-rows">
+            <div id="childRow1" class="child-select-row">
+              <label for="child1Care" data-text="childRow1">Barn 1 (yngst)</label>
+              <select id="child1Care">
+                <option value="forskola" data-text="careForskola">Förskola (1–2 år)</option>
+                <option value="forskola_allman_525h" data-text="careAllman525h">Allmän förskola (≤ 525 h/år · 0 kr)</option>
+                <option value="forskola_allman_ext" data-text="careAllmanExt">Förskola 3+ år (&gt; 525 h/år · red.)</option>
+                <option value="fritidshem" data-text="careFritidshem">Fritidshem (6–13 år)</option>
+              </select>
+            </div>
+            <div id="childRow2" class="child-select-row" hidden>
+              <label for="child2Care" data-text="childRow2">Barn 2</label>
+              <select id="child2Care">
+                <option value="forskola" data-text="careForskola">Förskola (1–2 år)</option>
+                <option value="forskola_allman_525h" data-text="careAllman525h">Allmän förskola (≤ 525 h/år · 0 kr)</option>
+                <option value="forskola_allman_ext" data-text="careAllmanExt">Förskola 3+ år (&gt; 525 h/år · red.)</option>
+                <option value="fritidshem" data-text="careFritidshem">Fritidshem (6–13 år)</option>
+              </select>
+            </div>
+            <div id="childRow3" class="child-select-row" hidden>
+              <label for="child3Care" data-text="childRow3">Barn 3</label>
+              <select id="child3Care">
+                <option value="forskola" data-text="careForskola">Förskola (1–2 år)</option>
+                <option value="forskola_allman_525h" data-text="careAllman525h">Allmän förskola (≤ 525 h/år · 0 kr)</option>
+                <option value="forskola_allman_ext" data-text="careAllmanExt">Förskola 3+ år (&gt; 525 h/år · red.)</option>
+                <option value="fritidshem" selected data-text="careFritidshem">Fritidshem (6–13 år)</option>
+              </select>
+            </div>
+            <div id="childRow4" class="child-select-row" hidden>
+              <label for="child4Care" data-text="childRow4">Barn 4 (0 % · gratis)</label>
+              <select id="child4Care">
+                <option value="forskola" data-text="careForskola">Förskola (1–2 år)</option>
+                <option value="forskola_allman_525h" data-text="careAllman525h">Allmän förskola (≤ 525 h/år · 0 kr)</option>
+                <option value="forskola_allman_ext" data-text="careAllmanExt">Förskola 3+ år (&gt; 525 h/år · red.)</option>
+                <option value="fritidshem" selected data-text="careFritidshem">Fritidshem (6–13 år)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="allmanConfigBox" class="child-block allman-box" hidden>
+          <span class="label" data-text="allmanBoxLabel">Kommunal reduktion vid allmän förskola &gt; 525 h/år (ej lagstadgad %)</span>
+          <div class="pair-grid-2">
+            <div class="field">
+              <label for="allmanPctInput" class="label" data-text="allmanPctLabel">Kommunal rabatt (%)</label>
+              <div class="stepper">
+                <button id="allmanPctDown" type="button" aria-label="-5%">−5</button>
+                <input size="1" id="allmanPctInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="40" value="25" dir="ltr">
+                <button id="allmanPctUp" type="button" aria-label="+5%">+5</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" data-text="allmanModeLabel">Debitering (sep–maj vs 12 mån)</span>
+              <div class="seg-group" role="group" aria-label="Debiteringsmodell">
+                <button id="bill9mBtn" type="button" class="seg-btn" data-billing="term_9m" aria-pressed="true" data-text="allmanMode9mBtn">9 mån (sep–maj)</button>
+                <button id="bill12mBtn" type="button" class="seg-btn" data-billing="year_12m" aria-pressed="false" data-text="allmanMode12mBtn">12 mån (utjämnat)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Exakt BigInt (hela kr, HALF_UP) · Förskola 3/2/1/0 % · Fritids 2/1/1/0 % · Tak 61 560 kr (−10 000 kr fribelopp fr.o.m. 1 jul 2026)</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Aktiv regeluppsättning:</span>
+          <code id="traceRuleVal">se-maxtaxa-2026-h2</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Inkludera inkomst, barn &amp; scenariolänk (#) vid delning</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Dela</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Kopiera</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Skriv ut</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Återställ</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Markera och kopiera sammanfattningen:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Stäng</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Indikativ lokal beräkning (Förordning 2001:160, SFS 2026:3 &amp; Skollag 2010:800 8 kap. 4, 16, 20 §§). Rabatt-% vid utökad allmän förskola (&gt; 525 h/år) är en konfigurerbar kommunal konvention.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Hjälp &amp; Inställningar</h2>
+      <button id="close" aria-label="Stäng">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Språk</label>
+      <select id="language" aria-label="Språk"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Dela applänk</span>
+    </button>
+
+    <button id="clearSavedBtn" type="button" class="btn-ghost" style="width:100%;margin-bottom:10px" data-text="clearSavedBtn">Rensa lokalt sparade data</button>
+
+    <div class="help-box">
+      <h3 data-text="helpRulesTitle">Officiella regler 2026 (SFS 2001:160, SFS 2026:3 &amp; Skollagen)</h3>
+      <p data-text="helpRulesBody">• Inkomsttak 2026: 61 560 kr/mån brutto för gifta/sambo. Fribelopp 10 000 kr/mån fr.o.m. 1 juli 2026 (SFS 2026:3).</p>
+    </div>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Sök efter uppdateringar och installera</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="se-maxtaxa.html">
+      <span data-text="download">Ladda ner offline-HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Tidigare versioner</summary>
+      <div class="current-version"><span data-text="pastCurrent">Aktuell version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Visa alla versioner</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Fler webbappar från TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=se-maxtaxa&amp;lang=sv" target="_blank" rel="noopener noreferrer" data-text="feedback">Rapportera fel / skicka förslag</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Ångra</button>
+  </div>
+</body>
+</html>

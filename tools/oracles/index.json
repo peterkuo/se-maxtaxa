@@ -1,0 +1,1334 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "se-maxtaxa",
+  "cases": [
+    {
+      "id": "r0-case1-h2-above-cap-75k-1f",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1 (H2): min(75000,61560)-10000 = 51560; Child 1 forskola 3% = round(51560*0.03) = 1547 SEK/mo; annualized 18564; cal 2026 = 6*1847 + 6*1547 = 20364."
+      ],
+      "input": {
+        "grossIncomeSek": "75000",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51560",
+        "aboveInkomsttak": true,
+        "belowFribelopp": false,
+        "c1RatePct": "3",
+        "c1BaseSek": "1547",
+        "c1TermSek": "1547",
+        "termMonthlyTotalSek": "1547",
+        "summerMonthlyTotalSek": "1547",
+        "annualizedTotalSek": "18564",
+        "h1TermMonthlyTotalSek": "1847",
+        "h2TermMonthlyTotalSek": "1547",
+        "calendarYear2026TotalSek": "20364",
+        "fribeloppMonthlySavingSek": "300"
+      }
+    },
+    {
+      "id": "r0-case1-h1-above-cap-75k-1f",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "S1",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1 (H1 pre-fribelopp): min(75000,61560) = 61560; Child 1 forskola 3% = round(61560*0.03) = 1847 SEK/mo; annualized 22164; cal 2026 = 20364."
+      ],
+      "input": {
+        "grossIncomeSek": "75000",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "61560",
+        "aboveInkomsttak": true,
+        "c1TermSek": "1847",
+        "termMonthlyTotalSek": "1847",
+        "annualizedTotalSek": "22164",
+        "calendarYear2026TotalSek": "20364"
+      }
+    },
+    {
+      "id": "r0-case2-h2-below-cap-42k-2f",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2 (H2): 42000-10000 = 32000; Child 1 3% = 960 + Child 2 2% = 640 = 1600 SEK/mo; annualized 19200; H1 = 2100; cal 2026 = 22200."
+      ],
+      "input": {
+        "grossIncomeSek": "42000",
+        "childrenCount": "2",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "32000",
+        "aboveInkomsttak": false,
+        "c1TermSek": "960",
+        "c2TermSek": "640",
+        "termMonthlyTotalSek": "1600",
+        "annualizedTotalSek": "19200",
+        "h1TermMonthlyTotalSek": "2100",
+        "h2TermMonthlyTotalSek": "1600",
+        "calendarYear2026TotalSek": "22200",
+        "fribeloppMonthlySavingSek": "500"
+      }
+    },
+    {
+      "id": "r0-case2-h1-below-cap-42k-2f",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "S1",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2 (H1): chargeable = 42000; 3% = 1260 + 2% = 840 = 2100 SEK/mo; annualized 25200; cal 2026 = 22200."
+      ],
+      "input": {
+        "grossIncomeSek": "42000",
+        "childrenCount": "2",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "42000",
+        "c1TermSek": "1260",
+        "c2TermSek": "840",
+        "termMonthlyTotalSek": "2100",
+        "annualizedTotalSek": "25200",
+        "calendarYear2026TotalSek": "22200"
+      }
+    },
+    {
+      "id": "r0-case3-h2-mixed-3ch-65k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3 (H2): chargeable = 51560; Child 1 forskola 3% = 1547 + Child 2 fritids 1% = 516 + Child 3 fritids 1% = 516 = 2579 SEK/mo; annualized 30948; cal 2026 = 33948."
+      ],
+      "input": {
+        "grossIncomeSek": "65000",
+        "childrenCount": "3",
+        "child1Care": "forskola",
+        "child2Care": "fritidshem",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51560",
+        "c1TermSek": "1547",
+        "c2TermSek": "516",
+        "c3TermSek": "516",
+        "termMonthlyTotalSek": "2579",
+        "annualizedTotalSek": "30948",
+        "h1TermMonthlyTotalSek": "3079",
+        "calendarYear2026TotalSek": "33948",
+        "fribeloppMonthlySavingSek": "500"
+      }
+    },
+    {
+      "id": "r0-case3-h1-mixed-3ch-65k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "S1",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3 (H1): chargeable = 61560; 1847 + 616 + 616 = 3079 SEK/mo; annualized 36948; cal 2026 = 33948."
+      ],
+      "input": {
+        "grossIncomeSek": "65000",
+        "childrenCount": "3",
+        "child1Care": "forskola",
+        "child2Care": "fritidshem",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "61560",
+        "c1TermSek": "1847",
+        "c2TermSek": "616",
+        "c3TermSek": "616",
+        "termMonthlyTotalSek": "3079",
+        "annualizedTotalSek": "36948",
+        "calendarYear2026TotalSek": "33948"
+      }
+    },
+    {
+      "id": "r0-case4-h2-4ch-35k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4 (H2): chargeable = 25000; 750 + 500 + 250 + 0 = 1500 SEK/mo; annualized 18000; H1 = 2100; cal 2026 = 21600."
+      ],
+      "input": {
+        "grossIncomeSek": "35000",
+        "childrenCount": "4",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "25000",
+        "c1TermSek": "750",
+        "c2TermSek": "500",
+        "c3TermSek": "250",
+        "c4TermSek": "0",
+        "termMonthlyTotalSek": "1500",
+        "annualizedTotalSek": "18000",
+        "h1TermMonthlyTotalSek": "2100",
+        "calendarYear2026TotalSek": "21600",
+        "fribeloppMonthlySavingSek": "600"
+      }
+    },
+    {
+      "id": "r0-case4-h1-4ch-35k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "S1",
+        "S3"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4 (H1): chargeable = 35000; 1050 + 700 + 350 + 0 = 2100 SEK/mo; annualized 25200; cal 2026 = 21600."
+      ],
+      "input": {
+        "grossIncomeSek": "35000",
+        "childrenCount": "4",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "35000",
+        "c1TermSek": "1050",
+        "c2TermSek": "700",
+        "c3TermSek": "350",
+        "c4TermSek": "0",
+        "termMonthlyTotalSek": "2100",
+        "annualizedTotalSek": "25200",
+        "calendarYear2026TotalSek": "21600"
+      }
+    },
+    {
+      "id": "r0-case5a-allman-525h-free",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S4"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5a: Allman forskola only (<=525h/yr) is statutory 0 SEK/mo and 0 SEK/yr."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola_allman_525h",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51560",
+        "c1BaseSek": "1547",
+        "c1TermSek": "0",
+        "c1SummerSek": "0",
+        "termMonthlyTotalSek": "0",
+        "summerMonthlyTotalSek": "0",
+        "allmanTermDiscountSek": "1547",
+        "annualizedTotalSek": "0",
+        "calendarYear2026TotalSek": "0"
+      }
+    },
+    {
+      "id": "r0-case5b-allman-ext-25pct-9m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5b (9m Sept-May): H2 term round(1547*0.75)=1160, summer 1547 -> ann = 9*1160+3*1547 = 15081; cal 2026 = 5*1385+1*1847+2*1547+4*1160 = 16506."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola_allman_ext",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1BaseSek": "1547",
+        "c1TermSek": "1160",
+        "c1SummerSek": "1547",
+        "termMonthlyTotalSek": "1160",
+        "summerMonthlyTotalSek": "1547",
+        "allmanTermDiscountSek": "387",
+        "annualizedTotalSek": "15081",
+        "h1TermMonthlyTotalSek": "1385",
+        "h2TermMonthlyTotalSek": "1160",
+        "calendarYear2026TotalSek": "16506",
+        "fribeloppAnnualizedSavingSek": "2925"
+      }
+    },
+    {
+      "id": "r0-case5b-allman-ext-25pct-12m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5b (12m year-round): H2 1160*12 = 13920; cal 2026 = 6*1385 + 6*1160 = 15270."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola_allman_ext",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "year_12m"
+      },
+      "expected": {
+        "c1TermSek": "1160",
+        "c1SummerSek": "1160",
+        "termMonthlyTotalSek": "1160",
+        "summerMonthlyTotalSek": "1160",
+        "annualizedTotalSek": "13920",
+        "calendarYear2026TotalSek": "15270",
+        "fribeloppAnnualizedSavingSek": "2700"
+      }
+    },
+    {
+      "id": "boundary-fribelopp-10000-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "Exact fribelopp 10000 SEK: H2 chargeable = 0 -> 0 SEK/mo; H1 = 300 SEK/mo -> cal 2026 = 1800 SEK."
+      ],
+      "input": {
+        "grossIncomeSek": "10000",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "0",
+        "belowFribelopp": true,
+        "termMonthlyTotalSek": "0",
+        "annualizedTotalSek": "0",
+        "h1TermMonthlyTotalSek": "300",
+        "calendarYear2026TotalSek": "1800",
+        "fribeloppMonthlySavingSek": "300"
+      }
+    },
+    {
+      "id": "boundary-fribelopp-10001-min",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "10001 SEK: chargeable = 1 SEK; 3% = 0.03 -> rounds HALF_UP to 0 SEK."
+      ],
+      "input": {
+        "grossIncomeSek": "10001",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "1",
+        "belowFribelopp": false,
+        "termMonthlyTotalSek": "0"
+      }
+    },
+    {
+      "id": "boundary-fribelopp-10016-zero-krona",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2"
+      ],
+      "derivation": [
+        "10016 SEK: chargeable = 16; 16*3/100 = 0.48 -> rounds HALF_UP to 0 SEK."
+      ],
+      "input": {
+        "grossIncomeSek": "10016",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "16",
+        "termMonthlyTotalSek": "0"
+      }
+    },
+    {
+      "id": "boundary-fribelopp-10017-first-krona",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2"
+      ],
+      "derivation": [
+        "10017 SEK: chargeable = 17; 17*3/100 = 0.51 -> rounds HALF_UP to 1 SEK."
+      ],
+      "input": {
+        "grossIncomeSek": "10017",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "17",
+        "termMonthlyTotalSek": "1"
+      }
+    },
+    {
+      "id": "boundary-zero-income-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2"
+      ],
+      "derivation": [
+        "0 SEK gross income -> 0 SEK chargeable -> 0 SEK fee in both H1 and H2."
+      ],
+      "input": {
+        "grossIncomeSek": "0",
+        "childrenCount": "2",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "0",
+        "belowFribelopp": true,
+        "termMonthlyTotalSek": "0",
+        "annualizedTotalSek": "0",
+        "calendarYear2026TotalSek": "0"
+      }
+    },
+    {
+      "id": "boundary-zero-income-h1",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "S1"
+      ],
+      "derivation": [
+        "0 SEK gross income in H1 -> 0 SEK fee."
+      ],
+      "input": {
+        "grossIncomeSek": "0",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "0",
+        "termMonthlyTotalSek": "0",
+        "annualizedTotalSek": "0"
+      }
+    },
+    {
+      "id": "boundary-inkomsttak-exact-61560-3f-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "Exact 61560 SEK, 3 forskola children: 1547 + 1031 + 516 = 3094 SEK/mo; annualized 37128."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "3",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "forskola",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51560",
+        "aboveInkomsttak": true,
+        "c1TermSek": "1547",
+        "c2TermSek": "1031",
+        "c3TermSek": "516",
+        "termMonthlyTotalSek": "3094",
+        "annualizedTotalSek": "37128"
+      }
+    },
+    {
+      "id": "boundary-inkomsttak-below-61559-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "61559 SEK (1 SEK below gross ceiling): chargeable = 51559, aboveInkomsttak = false, round(51559*0.03)=1547."
+      ],
+      "input": {
+        "grossIncomeSek": "61559",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51559",
+        "aboveInkomsttak": false,
+        "termMonthlyTotalSek": "1547"
+      }
+    },
+    {
+      "id": "boundary-inkomsttak-61540-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "61540 SEK: chargeable = 51540; round(51540*0.03) = round(1546.20) = 1546 SEK/mo."
+      ],
+      "input": {
+        "grossIncomeSek": "61540",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51540",
+        "termMonthlyTotalSek": "1546"
+      }
+    },
+    {
+      "id": "boundary-fritidshem-only-1ch-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "1 child fritidshem at ceiling: H2 2% of 51560 = 1031 SEK/mo; H1 = 1231 SEK/mo; cal 2026 = 6*1231 + 6*1031 = 13572."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "fritidshem",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1RatePct": "2",
+        "c1TermSek": "1031",
+        "termMonthlyTotalSek": "1031",
+        "annualizedTotalSek": "12372",
+        "h1TermMonthlyTotalSek": "1231",
+        "calendarYear2026TotalSek": "13572",
+        "fribeloppMonthlySavingSek": "200"
+      }
+    },
+    {
+      "id": "boundary-fritidshem-3ch-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "3 children fritidshem at ceiling (H2): 2%+1%+1% = 1031 + 516 + 516 = 2063 SEK/mo; annualized 24756."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "3",
+        "child1Care": "fritidshem",
+        "child2Care": "fritidshem",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1TermSek": "1031",
+        "c2TermSek": "516",
+        "c3TermSek": "516",
+        "termMonthlyTotalSek": "2063",
+        "annualizedTotalSek": "24756"
+      }
+    },
+    {
+      "id": "boundary-fritidshem-only-1ch-h1",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "S1",
+        "S3"
+      ],
+      "derivation": [
+        "1 child fritidshem at ceiling (H1): 2% of 61560 = 1231 SEK/mo; annualized 14772."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "fritidshem",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1RatePct": "2",
+        "c1TermSek": "1231",
+        "termMonthlyTotalSek": "1231",
+        "annualizedTotalSek": "14772"
+      }
+    },
+    {
+      "id": "sibling-rank-allman-525h-child1",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S1",
+        "S4"
+      ],
+      "derivation": [
+        "Child 1 in free allman forskola (<=525h, 0 SEK) occupies rank 1; Child 2 in fritidshem receives rank 2 rate 1% = 516 SEK/mo."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "2",
+        "child1Care": "forskola_allman_525h",
+        "child2Care": "fritidshem",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1TermSek": "0",
+        "c2RatePct": "1",
+        "c2TermSek": "516",
+        "termMonthlyTotalSek": "516",
+        "annualizedTotalSek": "6192"
+      }
+    },
+    {
+      "id": "allman-ext-30pct-9m-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S2",
+        "S4"
+      ],
+      "derivation": [
+        "30% municipal reduction: round(1547*0.70) = round(1082.90) = 1083 SEK/mo term, 1547 summer -> ann = 9*1083 + 3*1547 = 14388."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola_allman_ext",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "30",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1BaseSek": "1547",
+        "c1TermSek": "1083",
+        "c1SummerSek": "1547",
+        "termMonthlyTotalSek": "1083",
+        "annualizedTotalSek": "14388"
+      }
+    },
+    {
+      "id": "allman-ext-0pct-no-discount",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "S4"
+      ],
+      "derivation": [
+        "0% municipal reduction: term = base = 1547 SEK/mo; annualized = 18564."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola_allman_ext",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "0",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "c1TermSek": "1547",
+        "termMonthlyTotalSek": "1547",
+        "annualizedTotalSek": "18564"
+      }
+    },
+    {
+      "id": "date-switch-2026-06-30-h1",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h1",
+      "evaluationDate": "2026-06-30",
+      "sourceRefs": [
+        "S1",
+        "S2"
+      ],
+      "derivation": [
+        "Last day before SFS 2026:3 (2026-06-30): H1 ruleSet active, 61560*3% = 1847 SEK/mo."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "61560",
+        "termMonthlyTotalSek": "1847"
+      }
+    },
+    {
+      "id": "date-switch-2026-07-01-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-maxtaxa-2026-h2",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "First day of SFS 2026:3 (2026-07-01): H2 ruleSet active with 10000 SEK fribelopp, 51560*3% = 1547 SEK/mo."
+      ],
+      "input": {
+        "grossIncomeSek": "61560",
+        "childrenCount": "1",
+        "child1Care": "forskola",
+        "child2Care": "forskola",
+        "child3Care": "fritidshem",
+        "child4Care": "fritidshem",
+        "allmanReductionPct": "25",
+        "allmanBillingMode": "term_9m"
+      },
+      "expected": {
+        "chargeableIncomeSek": "51560",
+        "termMonthlyTotalSek": "1547"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ",",
+      "group": " ",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "61 560",
+        null
+      ],
+      "min": "0",
+      "max": "10000000",
+      "extra": [
+        [
+          "61560",
+          61560
+        ],
+        [
+          "10000",
+          10000
+        ],
+        [
+          "61560,50",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "10000001",
+          null
+        ]
+      ],
+      "basis": "SE-MT-AMOUNT-001: Exact integer SEK (0..10000000), no fractions"
+    },
+    "fields": {
+      "grossIncomeField": {
+        "field": "grossIncomeSek",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "61560",
+          1547
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "50000,5",
+            null
+          ],
+          [
+            "10000001",
+            null
+          ],
+          [
+            "0",
+            0
+          ]
+        ],
+        "basis": "SE-MT-FIELD-GROSS-INCOME"
+      },
+      "allmanReductionField": {
+        "field": "allmanReductionPct",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "25",
+          1547
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "25,5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "0",
+            1547
+          ]
+        ],
+        "basis": "SE-MT-FIELD-ALLMAN-PCT"
+      }
+    },
+    "boundaries": {
+      "fribelopp10kBoundary": {
+        "field": "grossIncomeSek",
+        "outputId": "chargeableIncomeSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          "9999",
+          0
+        ],
+        "at": [
+          "10000",
+          0
+        ],
+        "after": [
+          "10001",
+          1
+        ],
+        "basis": "SE-MT-BOUNDARY-10000-FRIBELOPP-SFS-2026-3"
+      },
+      "inkomsttak61560H2Boundary": {
+        "field": "grossIncomeSek",
+        "outputId": "chargeableIncomeSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          "61559",
+          51559
+        ],
+        "at": [
+          "61560",
+          51560
+        ],
+        "after": [
+          "61561",
+          51560
+        ],
+        "basis": "SE-MT-BOUNDARY-61560-H2-CAP"
+      },
+      "inkomsttak61560H1Boundary": {
+        "field": "grossIncomeSek",
+        "outputId": "chargeableIncomeSek",
+        "evaluationDate": "2026-03-15",
+        "before": [
+          "61559",
+          61559
+        ],
+        "at": [
+          "61560",
+          61560
+        ],
+        "after": [
+          "61561",
+          61560
+        ],
+        "basis": "SE-MT-BOUNDARY-61560-H1-CAP"
+      },
+      "child1ForskolaVsFritidsBoundary": {
+        "field": "child1Care",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola"
+          },
+          1547
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "fritidshem"
+          },
+          1031
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola_allman_525h"
+          },
+          0
+        ],
+        "basis": "SE-MT-BOUNDARY-CHILD1-3PCT-VS-2PCT"
+      },
+      "child2SiblingDiscountBoundary": {
+        "field": "childrenCount",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola"
+          },
+          1547
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "2",
+            "child1Care": "forskola",
+            "child2Care": "forskola"
+          },
+          2578
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "2",
+            "child1Care": "forskola",
+            "child2Care": "fritidshem"
+          },
+          2063
+        ],
+        "basis": "SE-MT-BOUNDARY-CHILD2-SIBLING-DISCOUNT"
+      },
+      "child3SiblingDiscountBoundary": {
+        "field": "childrenCount",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "2",
+            "child1Care": "forskola",
+            "child2Care": "forskola"
+          },
+          2578
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "3",
+            "child1Care": "forskola",
+            "child2Care": "forskola",
+            "child3Care": "forskola"
+          },
+          3094
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "3",
+            "child1Care": "forskola",
+            "child2Care": "fritidshem",
+            "child3Care": "fritidshem"
+          },
+          2579
+        ],
+        "basis": "SE-MT-BOUNDARY-CHILD3-SIBLING-DISCOUNT"
+      },
+      "child4FreeExemptionBoundary": {
+        "field": "childrenCount",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "grossIncomeSek": "35000",
+            "childrenCount": "3",
+            "child1Care": "forskola",
+            "child2Care": "forskola",
+            "child3Care": "fritidshem"
+          },
+          1500
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "35000",
+            "childrenCount": "4",
+            "child1Care": "forskola",
+            "child2Care": "forskola",
+            "child3Care": "fritidshem",
+            "child4Care": "fritidshem"
+          },
+          1500
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "35000",
+            "childrenCount": "4",
+            "child1Care": "forskola",
+            "child2Care": "forskola",
+            "child3Care": "fritidshem",
+            "child4Care": "forskola"
+          },
+          1500
+        ],
+        "basis": "SE-MT-BOUNDARY-CHILD4-FREE-0PCT"
+      },
+      "allman525hStatutoryFreeBoundary": {
+        "field": "child1Care",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola"
+          },
+          1547
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola_allman_525h"
+          },
+          0
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola_allman_ext",
+            "allmanReductionPct": "25"
+          },
+          1160
+        ],
+        "basis": "SE-MT-BOUNDARY-ALLMAN-525H-FREE"
+      },
+      "allmanExtReductionPctBoundary": {
+        "field": "allmanReductionPct",
+        "outputId": "termMonthlyTotalSek",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola_allman_ext",
+            "allmanReductionPct": "0"
+          },
+          1547
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola_allman_ext",
+            "allmanReductionPct": "25"
+          },
+          1160
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola_allman_ext",
+            "allmanReductionPct": "30"
+          },
+          1083
+        ],
+        "basis": "SE-MT-BOUNDARY-ALLMAN-EXT-REDUCTION"
+      },
+      "july1FribeloppSwitchBoundary": {
+        "field": "grossIncomeSek",
+        "outputId": "termMonthlyTotalSek",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola",
+            "evaluationDate": "2026-06-30"
+          },
+          1847
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola",
+            "evaluationDate": "2026-07-01"
+          },
+          1547
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola",
+            "evaluationDate": "2026-12-31"
+          },
+          1547
+        ],
+        "basis": "SE-MT-BOUNDARY-2026-07-01-SFS-2026-3-SWITCH"
+      },
+      "ruleTimeline2027Boundary": {
+        "field": "grossIncomeSek",
+        "outputId": "termMonthlyTotalSek",
+        "before": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola",
+            "evaluationDate": "2025-12-31"
+          },
+          null
+        ],
+        "at": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola",
+            "evaluationDate": "2026-12-31"
+          },
+          1547
+        ],
+        "after": [
+          {
+            "grossIncomeSek": "61560",
+            "childrenCount": "1",
+            "child1Care": "forskola",
+            "evaluationDate": "2027-01-01"
+          },
+          null
+        ],
+        "basis": "SE-MT-BOUNDARY-2027-OUT-OF-WINDOW"
+      }
+    }
+  }
+}

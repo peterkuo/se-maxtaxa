@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "瑞典 2026 托育與安親費用上限 Maxtaxa（Förordning 2001:160 暨 SFS 2026:3 自 2026-07-01 實施 10,000 SEK/月 fribelopp、收入上限 61,560 SEK、1–4 孩最年幼優先排序、Förskola 3/2/1/0%、Fritidshem 2/1/1/0%、Allmän förskola 525 小時免費與市鎮折減）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵盤、手機觸控與離線單檔查核",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "se-maxtaxa-2026",
+      "name": "切換 2026-H2（含 10,000 SEK fribelopp）與 2026-H1（修正前）子期，輸入家庭月薪毛額與 1–4 名子女最年幼優先之 Förskola／Allmän förskola／Fritidshem 組合，即時核對每孩月費、12 個月年化、2026 實際日曆年（H1+H2）合計與 fribelopp 節省額",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見每月 Maxtaxa 費用、2026 實際年費與每孩明細",
+          "fallback": "保留完整數值輸入、加減微調、情境切換與明細數字可讀性",
+          "reason": "瑞典家長於手機快速估算 förskola 與 fritidshem 每月帳單與 SFS 2026:3 新制減免"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "橫向寬度下無水平捲動或遮蓋，所有操作熱區 ≥ 44px",
+          "fallback": "維持垂直捲動與完整輸入結果對照",
+          "reason": "行動裝置橫向檢視與平板觸控畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收斂，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄卡片，保留全部功能",
+          "reason": "桌面瀏覽器核對 61,560 kr 上限、10,000 kr fribelopp 與 2026 H1+H2 全年合計"
+        }
+      ]
+    }
+  ]
+}
