@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "version": "v001",
+    "date": "2026-12-31",
+    "commit": "aca0cb3a281096cd8747f6e27b5fcbd93b3b18e8"
+  }
+]
