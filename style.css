@@ -706,6 +706,27 @@ dialog a#offline {
   .child-select-row { grid-template-columns: minmax(0, 1fr); gap: 3px }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { background: #fff; padding: 0 }
   .top-actions, .controls-card, .privacy-optin-btn, .action-row, .copy-fallback, .law-banner, .storage-banner, #toast:not(:popover-open) { display: none }
